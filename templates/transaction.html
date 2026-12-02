@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Deposit' if kind == 'deposit' else 'Withdraw' }} - Shubham Bank{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>{{ 'Deposit money' if kind == 'deposit' else 'Withdraw money' }}</h1>
+  <p class="muted">Balance: {{ account.balance|inr }}</p>
+  <form method="post">
+    <label>Amount (₹)
+      <input name="amount" type="number" min="1" max="100000" required autofocus>
+    </label>
+    <button class="primary">{{ 'Deposit' if kind == 'deposit' else 'Withdraw' }}</button>
+  </form>
+  <p class="muted"><a href="{{ url_for('dashboard') }}">Back to home</a></p>
+</section>
+{% endblock %}

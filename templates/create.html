@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Open account - Shubham Bank{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Open an account</h1>
+  <form method="post">
+    <label>Full name
+      <input name="name" required autofocus value="{{ request.form.get('name', '') }}">
+    </label>
+    <label>Date of birth
+      <input name="dob" type="date" required value="{{ request.form.get('dob', '') }}">
+    </label>
+    <label>Mobile number
+      <input name="mob" inputmode="numeric" maxlength="10" required value="{{ request.form.get('mob', '') }}">
+    </label>
+    <label>Choose a 4 digit PIN
+      <input name="pin" type="password" inputmode="numeric" maxlength="4" required>
+    </label>
+    <label>Opening balance (₹)
+      <input name="balance" type="number" min="0" max="100000" value="{{ request.form.get('balance', '0') }}">
+    </label>
+    <button class="primary">Create account</button>
+  </form>
+  <p class="muted">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+bank.db
+venv/
+.venv/
+.env

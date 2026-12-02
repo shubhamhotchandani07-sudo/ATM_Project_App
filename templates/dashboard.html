@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Home - Shubham Bank{% endblock %}
+{% block content %}
+<section class="screen">
+  <p class="screen-label">Available balance</p>
+  <p class="screen-amount">{{ account.balance|inr }}</p>
+  <p class="screen-foot">{{ account.name }} &nbsp; xxxxxx{{ account.mob[-4:] }}</p>
+</section>
+
+<div class="actions">
+  <a class="btn" href="{{ url_for('deposit') }}">Deposit money</a>
+  <a class="btn" href="{{ url_for('withdraw') }}">Withdraw money</a>
+  <a class="btn" href="{{ url_for('history') }}">Full statement</a>
+</div>
+
+<section class="panel">
+  <h2>Account details</h2>
+  <dl class="details">
+    <dt>Name</dt><dd>{{ account.name }}</dd>
+    <dt>Age</dt><dd>{{ account.age }}</dd>
+    <dt>Mobile number</dt><dd>{{ account.mob }}</dd>
+    <dt>Date of birth</dt><dd>{{ account.dob }}</dd>
+  </dl>
+</section>
+
+<section class="panel">
+  <h2>Last 5 transactions</h2>
+  {% set rows = recent %}
+  {% include "_rows.html" %}
+</section>
+{% endblock %}

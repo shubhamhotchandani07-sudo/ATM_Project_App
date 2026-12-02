@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in - Shubham Bank{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>Insert your details</h1>
+  <form method="post">
+    <label>Mobile number
+      <input name="mob" inputmode="numeric" maxlength="10" required autofocus>
+    </label>
+    <label>4 digit PIN
+      <input name="pin" type="password" inputmode="numeric" maxlength="4" required>
+    </label>
+    <button class="primary">Log in</button>
+  </form>
+  <p class="muted">New here? <a href="{{ url_for('create') }}">Open an account</a></p>
+</section>
+{% endblock %}
